@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feliz Aniversário 🎉</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #e6f2ff;
+            overflow: hidden;
+        }
+
+        h1 { color: #0066ff; }
+
+        #mensagem {
+            font-size: 28px;
+            margin-top: 25px;
+            color: #0044cc;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        button {
+            display: none;
+            padding: 15px 25px;
+            font-size: 18px;
+            margin: 10px;
+            background-color: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 220px;
+        }
+
+        button:hover { background-color: #004dcc; }
+
+        #mensagemFinal {
+            font-size: 36px;
+            color: #0044cc;
+            margin-top: 30px;
+            font-weight: bold;
+            animation: aparecer 1s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes aparecer {
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* 💖 Corações finais */
+        .coracao {
+            position: absolute;
+            font-size: 26px;
+            animation: subir 3s linear infinite;
+        }
+
+        @keyframes subir {
+            from { transform: translateY(100vh); opacity: 1; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        /* 🎊🍣🌻🐢 itens caindo */
+        .queda {
+            position: absolute;
+            top: -10vh;
+            animation: cair linear infinite;
+        }
+
+        @keyframes cair {
+            from { transform: translateY(-10vh) rotate(0deg); }
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎂 Feliz Aniversário 🎉</h1>
+    <p>Clique nos botões 👇</p>
+
+    <button id="btn1" onclick="proximo(1)">🎁 Começar</button>
+    <button id="btn2" onclick="proximo(2)">🎁 Surpresa 2</button>
+    <button id="btn3" onclick="proximo(3)">🎁 Surpresa 3</button>
+    <button id="btn4" onclick="final()">💙 Final Especial</button>
+
+    <div id="mensagem"></div>
+    <div id="mensagemFinal"></div>
+
+    <script>
+        document.getElementById("btn1").style.display = "inline-block";
+
+        function proximo(numero) {
+            let mensagem = document.getElementById("mensagem");
+
+            if (numero === 1) {
+                mensagem.innerHTML = "💙 Feliz aniversário manuuuuu!";
+                btn1.style.display = "none";
+                btn2.style.display = "inline-block";
+            }
+
+            if (numero === 2) {
+                mensagem.innerHTML = "🎉 vc e a pessoa mais incrivel do mundoooo!";
+                btn2.style.display = "none";
+                btn3.style.display = "inline-block";
+            }
+
+            if (numero === 3) {
+                mensagem.innerHTML = "🌟vc merece o mundooo!";
+                btn3.style.display = "none";
+                btn4.style.display = "inline-block";
+            }
+
+            mensagem.style.transform = "scale(1.2)";
+            setTimeout(() => mensagem.style.transform = "scale(1)", 300);
+        }
+
+        function final() {
+            btn4.style.display = "none";
+            mensagemFinal.innerHTML =
+                "💙 TE AMO AMIGAAAA! FELIZ ANIVERSÁRIO!!! 🎉";
+
+            for (let i = 0; i < 25; i++) {
+                let coracao = document.createElement("div");
+                coracao.className = "coracao";
+                coracao.innerHTML = "💙";
+                coracao.style.left = Math.random() * 100 + "vw";
+                coracao.style.animationDuration = (2 + Math.random() * 3) + "s";
+                document.body.appendChild(coracao);
+            }
+        }
+
+        // 🎊 Confetes azuis
+        for (let i = 0; i < 40; i++) {
+            let confete = document.createElement("div");
+            confete.className = "queda";
+            confete.style.left = Math.random() * 100 + "vw";
+            confete.style.width = "8px";
+            confete.style.height = "8px";
+            confete.style.backgroundColor =
+                ["#0066ff","#3399ff","#66b3ff","#99ccff"][Math.floor(Math.random()*4)];
+            confete.style.animationDuration = (4 + Math.random() * 4) + "s";
+            document.body.appendChild(confete);
+        }
+
+        // 🍣 Sushis caindo
+        const sushis = ["🍣","🍱","🍙"];
+        for (let i = 0; i < 12; i++) {
+            let sushi = document.createElement("div");
+            sushi.className = "queda";
+            sushi.innerHTML = sushis[Math.floor(Math.random()*sushis.length)];
+            sushi.style.fontSize = "32px";
+            sushi.style.left = Math.random() * 100 + "vw";
+            sushi.style.animationDuration = (6 + Math.random() * 5) + "s";
+            document.body.appendChild(sushi);
+        }
+
+        // 🌻 Girassóis caindo
+        for (let i = 0; i < 14; i++) {
+            let flor = document.createElement("div");
+            flor.className = "queda";
+            flor.innerHTML = "🌻";
+            flor.style.fontSize = "34px";
+            flor.style.left = Math.random() * 100 + "vw";
+            flor.style.animationDuration = (7 + Math.random() * 5) + "s";
+            document.body.appendChild(flor);
+        }
+
+        // 🐢 Tartarugas caindo
+        for (let i = 0; i < 10; i++) {
+            let tartaruga = document.createElement("div");
+            tartaruga.className = "queda";
+            tartaruga.innerHTML = "🐢";
+            tartaruga.style.fontSize = "36px";
+            tartaruga.style.left = Math.random() * 100 + "vw";
+            tartaruga.style.animationDuration = (8 + Math.random() * 5) + "s";
+            document.body.appendChild(tartaruga);
+        }
+    </script>
+
+</body>
+</html>
